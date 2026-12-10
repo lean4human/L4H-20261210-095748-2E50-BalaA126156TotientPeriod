@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-095748-2E50-BalaA126156TotientPeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sqrt{\\sec(\\sqrt{2}\\,x)}$ be the formal power series over $\\mathbb{Q}$ with $A(0)=1$, and write \n$$A(x)=\\sum_{n\\ge 0}a(n)\\frac{x^{2n}}{(2n)!}.$$\n\nBala conjectured that for every positive integer $k$, the sequence $a(n)$ modulo $k$ is eventually periodic with a positive period dividing Euler’s totient $\\varphi(k)$. In other words, there are $N\\ge 0$ and $p\\ge 1$ with $p\\mid\\varphi(k)$ such that $a(n+p)\\equiv a(n)\\pmod{k}$ for every $n\\ge N$.",
+          "title": "Bala’s eventual totient-period conjecture for OEIS A126156",
+          "value": "A totient bound would determine a period of the tail from the modulus alone, relating the modular behavior of the square-root secant coefficients to Euler’s totient."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sqrt{\\sec(\\sqrt{2}\\,x)}$ 是满足 $A(0)=1$ 的有理系数形式幂级数，并写成\n$$A(x)=\\sum_{n\\ge 0}a(n)\\frac{x^{2n}}{(2n)!}.$$\n\nBala 猜想，对每个正整数 $k$，数列 $a(n)$ 模 $k$ 最终周期，且有一个整除欧拉函数值 $\\varphi(k)$ 的正周期。也就是说，存在 $N\\ge 0$ 和 $p\\ge 1$，使得 $p\\mid\\varphi(k)$，并且对每个 $n\\ge N$ 都有 $a(n+p)\\equiv a(n)\\pmod{k}$。",
+          "title": "Bala 关于 OEIS A126156 最终周期整除欧拉函数的猜想",
+          "value": "这样的界将仅凭模数给出数列尾部的一个周期，把正割平方根的系数同余与欧拉函数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A126156, third COMMENTS entry, signed Peter Bala, March 1, 2026, beginning “Conjecture: the sequence {a(n)} reduced modulo a positive integer k is eventually periodic”. The sequence is specified by NAME and the FORMULA entry beginning “E.g.f.: Sum_{n>=0}” (David Callan, January 3, 2011). OFFSET is 0,3.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in the March 1, 2026 OEIS comment. Paul D. Hanna is credited for the sequence entry and David Callan for the exponential generating function as stated in FORMULA. TrureTuring’s D5.S1.Recurrence.Periodic.SquareRootSecantTotientPeriodRefutation.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 formally refutes the universal conjecture at modulus 4.",
+        "revision": "61e610ee71d44e26f9f70c9d57f89c41ff8c9b62",
+        "sha256": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149"
+      },
+      "state": "preparing",
+      "target_digest": "f74588f95b181b313b0deb654f77b635671c9876738d8043e4381cb9941e997e"
+    }
+  }
 }
