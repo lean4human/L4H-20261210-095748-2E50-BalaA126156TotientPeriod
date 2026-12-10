@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The series is specified by $A(0)=1$ and $A(x)^2\\cos(\\sqrt{2}\\,x)=1$.",
+      "id": "rational-source",
+      "lean_fragment": "noncomputable def a126156CosSqrtTwo : PowerSeries ℚ :=\n  PowerSeries.mk fun j =>\n    if Even j then ((-2 : ℚ) ^ (j / 2)) / (Nat.factorial j : ℚ) else 0\n\ndef a126156IsSourceEGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧ A ^ 2 * a126156CosSqrtTwo = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=\\sum_{n\\ge 0}a(n)\\frac{x^{2n}}{(2n)!}.$$",
+      "id": "even-egf",
+      "lean_fragment": "          (Nat.factorial (2 * (n + p)) : ℚ) * PowerSeries.coeff (2 * (n + p)) A -\n            (Nat.factorial (2 * n) : ℚ) * PowerSeries.coeff (2 * n) A =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asserts existence of such an $A$ and requires periodicity for every $A$ satisfying these equations.",
+      "id": "source-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, a126156IsSourceEGF A) ∧\n  ∀ A : PowerSeries ℚ, a126156IsSourceEGF A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $k$, the sequence $a(n)$ modulo $k$ is eventually periodic with a positive period dividing Euler’s totient $\\varphi(k)$.",
+      "id": "positive-modulus",
+      "lean_fragment": "    ∀ k : ℕ, 0 < k →\n      ∃ N : ℕ, ∃ p : ℕ, 0 < p ∧ p ∣ Nat.totient k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are $N\\ge 0$ and $p\\ge 1$ with $p\\mid\\varphi(k)$ such that $a(n+p)\\equiv a(n)\\pmod{k}$ for every $n\\ge N$.",
+      "id": "eventual-totient-period",
+      "lean_fragment": "      ∃ N : ℕ, ∃ p : ℕ, 0 < p ∧ p ∣ Nat.totient k ∧\n        ∀ n : ℕ, N ≤ n → ∃ z : ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It takes $a(n)=(2n)![x^{2n}]A(x)$ and expresses congruence as $a(n+p)-a(n)=kz$ for some integer $z$.",
+      "id": "integer-congruence",
+      "lean_fragment": "        ∀ n : ℕ, N ≤ n → ∃ z : ℤ,\n          (Nat.factorial (2 * (n + p)) : ℚ) * PowerSeries.coeff (2 * (n + p)) A -\n            (Nat.factorial (2 * n) : ℚ) * PowerSeries.coeff (2 * n) A =\n              (k : ℚ) * (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61e610ee71d44e26f9f70c9d57f89c41ff8c9b62",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the rational formal series and encodes the full eventual congruence as an integer multiple of the modulus. The supplied TrureTuring declaration refutes the universal claim at modulus 4.",
+      "credit": "Paul D. Hanna is credited for OEIS A126156. David Callan supplied the exponential generating function in FORMULA on January 3, 2011. Peter Bala proposed the conjecture in COMMENTS on March 1, 2026. TrureTuring supplied the formal refutation at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Bala asks whether Euler’s totient supplies an eventual period bound for the coefficients of a square-root secant series at every positive modulus. The claim connects the arithmetic of those coefficients to the arithmetic of the modulus.",
+      "statement": "Let $A(x)=\\sqrt{\\sec(\\sqrt{2}\\,x)}$ be the formal power series over $\\mathbb{Q}$ with $A(0)=1$, and write \n$$A(x)=\\sum_{n\\ge 0}a(n)\\frac{x^{2n}}{(2n)!}.$$\n\nBala conjectured that for every positive integer $k$, the sequence $a(n)$ modulo $k$ is eventually periodic with a positive period dividing Euler’s totient $\\varphi(k)$. In other words, there are $N\\ge 0$ and $p\\ge 1$ with $p\\mid\\varphi(k)$ such that $a(n+p)\\equiv a(n)\\pmod{k}$ for every $n\\ge N$.",
+      "title": "Bala’s eventual totient-period conjecture for OEIS A126156"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定有理形式幂级数，并用模数的整数倍表述完整的最终同余条件。TrureTuring 的固定声明以模 4 否证这个全称命题。",
+      "credit": "OEIS A126156 条目署名 Paul D. Hanna。David Callan 于 2011 年 1 月 3 日在 FORMULA 给出指数生成函数，Peter Bala 于 2026 年 3 月 1 日在 COMMENTS 提出猜想。形式化否证来自 TrureTuring 的提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "Bala 问正割平方根的指数生成函数所定义的数列，在每个正整数模数下是否都有一个整除欧拉函数值的最终周期。这将数列系数的同余性质与模数的算术性质联系起来。",
+      "statement": "设 $A(x)=\\sqrt{\\sec(\\sqrt{2}\\,x)}$ 是满足 $A(0)=1$ 的有理系数形式幂级数，并写成\n$$A(x)=\\sum_{n\\ge 0}a(n)\\frac{x^{2n}}{(2n)!}.$$\n\nBala 猜想，对每个正整数 $k$，数列 $a(n)$ 模 $k$ 最终周期，且有一个整除欧拉函数值 $\\varphi(k)$ 的正周期。也就是说，存在 $N\\ge 0$ 和 $p\\ge 1$，使得 $p\\mid\\varphi(k)$，并且对每个 $n\\ge N$ 都有 $a(n+p)\\equiv a(n)\\pmod{k}$。",
+      "title": "Bala 关于 OEIS A126156 最终周期整除欧拉函数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095748-2E50-BalaA126156TotientPeriod",
+  "review_scope": {
+    "boundary_cases": "The source starts at index zero, so N = 0 and n = N are allowed. Modulus 1 and period 1 lie within the stated positive domains. The positivity tests exclude k = 0 and p = 0.",
+    "correspondence": {
+      "conclusion": "For each series satisfying the source equations and each positive k, the target seeks some natural N and positive p with p dividing Nat.totient k. For every natural n at least N, the coefficient difference for shift p must equal k times an integer in the rational field.",
+      "correspondence": "The frozen statement and Lean target express the same positive conjecture. Coefficient recursion in the normalized square equation determines the formal series uniquely over the rationals. The rational multiple equation with an integer witness expresses the source congruence on the factorial-scaled integer coefficients.",
+      "definitions": "The normalized formal square root is the rational series A with constant coefficient one and square times the rational cosine equal to one. The coefficient of cosine at even degree j is (-2)^(j/2)/j!, with odd coefficients zero. The sequence multiplies the degree-2n coefficient of A by (2n)!.",
+      "hypotheses": "The source series satisfies the normalization and square equation. The modulus is an arbitrary positive natural, equivalent to a positive integer. The index is a natural at or beyond the chosen onset.",
+      "reviewer": "site-review-6vsskwHuvFwsGLiGforf5_fJvdu0xQwqJvZIubAKuBc",
+      "scope": "The target covers the third COMMENTS entry across all positive moduli. Bala’s EXAMPLE reports a tentative shift 20 from index 1 at modulus 55 as a separate observation. The fixed TrureTuring result is a later formal refutation of the universal claim.",
+      "source_statement": "OEIS A126156, revision 110 as recorded by the archive, third COMMENTS entry, Peter Bala, March 1, 2026, asks for eventual periodicity at every positive modulus with a period dividing the totient. NAME and David Callan’s January 3, 2011 FORMULA entry specify the even EGF. OFFSET supplies the initial index zero."
+    },
+    "dependencies": "The target imports Mathlib for rational formal power series, natural factorial and totient, divisibility, and integer casts. The fixed TrureTuring module supplies the separate disproof and records the coefficient integrality used in the interpretation of modular reduction.",
+    "domains": "A belongs to the rational formal power series ring. The modulus k, onset N, period p, and index n are natural numbers. The witnesses z are integers, with k and z cast to the rational field for the coefficient equality.",
+    "nonvacuity": "The existential conjunct requires an actual normalized EGF. Starting at constant term one, each higher coefficient of A is fixed linearly with coefficient two in the formal equation, so the recurrence exists over the rationals and is unique.",
+    "preparer": "site-publication-61e610ee71d44e26f9f70c9d57f89c41ff8c9b62",
+    "reviewer": "site-review-6vsskwHuvFwsGLiGforf5_fJvdu0xQwqJvZIubAKuBc",
+    "source_sha256": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149",
+    "target_digest": "f74588f95b181b313b0deb654f77b635671c9876738d8043e4381cb9941e997e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A126156, third COMMENTS entry, signed Peter Bala, March 1, 2026, beginning “Conjecture: the sequence {a(n)} reduced modulo a positive integer k is eventually periodic”. The sequence is specified by NAME and the FORMULA entry beginning “E.g.f.: Sum_{n>=0}” (David Callan, January 3, 2011). OFFSET is 0,3.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in the March 1, 2026 OEIS comment. Paul D. Hanna is credited for the sequence entry and David Callan for the exponential generating function as stated in FORMULA. TrureTuring’s D5.S1.Recurrence.Periodic.SquareRootSecantTotientPeriodRefutation.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 formally refutes the universal conjecture at modulus 4.",
+    "revision": "61e610ee71d44e26f9f70c9d57f89c41ff8c9b62",
+    "sha256": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149"
+  },
+  "source_digest": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149",
+  "sources": {
+    "README.md": {
+      "sha256": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The rational power series for cos(√2 x).\nnoncomputable def a126156CosSqrtTwo : PowerSeries ℚ :=\n  PowerSeries.mk fun j =>\n    if Even j then ((-2 : ℚ) ^ (j / 2)) / (Nat.factorial j : ℚ) else 0\n\ndef a126156IsSourceEGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧ A ^ 2 * a126156CosSqrtTwo = 1\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, a126156IsSourceEGF A) ∧\n  ∀ A : PowerSeries ℚ, a126156IsSourceEGF A →\n    ∀ k : ℕ, 0 < k →\n      ∃ N : ℕ, ∃ p : ℕ, 0 < p ∧ p ∣ Nat.totient k ∧\n        ∀ n : ℕ, N ≤ n → ∃ z : ℤ,\n          (Nat.factorial (2 * (n + p)) : ℚ) * PowerSeries.coeff (2 * (n + p)) A -\n            (Nat.factorial (2 * n) : ℚ) * PowerSeries.coeff (2 * n) A =\n              (k : ℚ) * (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "f74588f95b181b313b0deb654f77b635671c9876738d8043e4381cb9941e997e"
+  },
+  "target_id": "proposition"
+}
