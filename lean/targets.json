@@ -24,6 +24,30 @@
           "value": "这样的界将仅凭模数给出数列尾部的一个周期，把正割平方根的系数同余与欧拉函数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at index zero, so N = 0 and n = N are allowed. Modulus 1 and period 1 lie within the stated positive domains. The positivity tests exclude k = 0 and p = 0.",
+        "correspondence": {
+          "conclusion": "For each series satisfying the source equations and each positive k, the target seeks some natural N and positive p with p dividing Nat.totient k. For every natural n at least N, the coefficient difference for shift p must equal k times an integer in the rational field.",
+          "correspondence": "The frozen statement and Lean target express the same positive conjecture. Coefficient recursion in the normalized square equation determines the formal series uniquely over the rationals. The rational multiple equation with an integer witness expresses the source congruence on the factorial-scaled integer coefficients.",
+          "definitions": "The normalized formal square root is the rational series A with constant coefficient one and square times the rational cosine equal to one. The coefficient of cosine at even degree j is (-2)^(j/2)/j!, with odd coefficients zero. The sequence multiplies the degree-2n coefficient of A by (2n)!.",
+          "hypotheses": "The source series satisfies the normalization and square equation. The modulus is an arbitrary positive natural, equivalent to a positive integer. The index is a natural at or beyond the chosen onset.",
+          "reviewer": "site-review-6vsskwHuvFwsGLiGforf5_fJvdu0xQwqJvZIubAKuBc",
+          "scope": "The target covers the third COMMENTS entry across all positive moduli. Bala’s EXAMPLE reports a tentative shift 20 from index 1 at modulus 55 as a separate observation. The fixed TrureTuring result is a later formal refutation of the universal claim.",
+          "source_statement": "OEIS A126156, revision 110 as recorded by the archive, third COMMENTS entry, Peter Bala, March 1, 2026, asks for eventual periodicity at every positive modulus with a period dividing the totient. NAME and David Callan’s January 3, 2011 FORMULA entry specify the even EGF. OFFSET supplies the initial index zero."
+        },
+        "dependencies": "The target imports Mathlib for rational formal power series, natural factorial and totient, divisibility, and integer casts. The fixed TrureTuring module supplies the separate disproof and records the coefficient integrality used in the interpretation of modular reduction.",
+        "domains": "A belongs to the rational formal power series ring. The modulus k, onset N, period p, and index n are natural numbers. The witnesses z are integers, with k and z cast to the rational field for the coefficient equality.",
+        "evidence": {
+          "audit_sha256": "98e360f8f25c29c2396c6c6ff59df0465799a80f746a89a8a6ec97ed57a1808a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d4ff394a940edd3818124994e8e67705aa0fca030d225fb24598ba20e0d6fd0"
+        },
+        "nonvacuity": "The existential conjunct requires an actual normalized EGF. Starting at constant term one, each higher coefficient of A is fixed linearly with coefficient two in the formal equation, so the recurrence exists over the rationals and is unique.",
+        "preparer": "site-publication-61e610ee71d44e26f9f70c9d57f89c41ff8c9b62",
+        "reviewer": "site-review-6vsskwHuvFwsGLiGforf5_fJvdu0xQwqJvZIubAKuBc",
+        "source_sha256": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149",
+        "target_digest": "f74588f95b181b313b0deb654f77b635671c9876738d8043e4381cb9941e997e"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "61e610ee71d44e26f9f70c9d57f89c41ff8c9b62",
         "sha256": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f74588f95b181b313b0deb654f77b635671c9876738d8043e4381cb9941e997e"
     }
   }
