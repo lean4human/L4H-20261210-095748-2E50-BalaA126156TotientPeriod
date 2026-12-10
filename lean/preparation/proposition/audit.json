@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the cosine coefficient is one. At odd degrees the constructor explicitly outputs zero.",
+      "clause": "rational-source",
+      "conclusion": "Inverting the unit cosine identifies A squared with the secant series, with the constant one choosing the normalized square root.",
+      "definitions": "At degree j even, the cosine coefficient is (-2)^(j/2)/j!. At odd degree the coefficient is zero. The normalization and the square equation select the source square root.",
+      "dependencies": "Mathlib PowerSeries.mk and constantCoeff implement the series and its normalization with rational coefficients.",
+      "hypotheses": "The predicate requires both constant coefficient one and the formal identity A squared times the encoded cosine equal to one.",
+      "nonvacuity": "At each positive degree the new coefficient occurs with factor two, so rational coefficient recursion constructs the normalized series and fixes it uniquely.",
+      "quantifiers": "The equations apply to each candidate A in the rational formal power series ring.",
+      "scope_and_credit": "OEIS NAME identifies the square-root secant series and David Callan’s FORMULA provides the EGF. The square equation formalizes that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the extracted coefficient is the constant term multiplied by 0!, giving the displayed initial value one.",
+      "clause": "even-egf",
+      "conclusion": "The two factorial-weighted coefficients in the target give the sequence entries at n+p and n with the same normalization.",
+      "definitions": "Extracting degree 2*n from the displayed EGF yields a(n)/(2n)!, so multiplying by the same factorial recovers a(n).",
+      "dependencies": "Mathlib PowerSeries.coeff supplies ordinary coefficient extraction and Nat.factorial supplies the EGF normalization.",
+      "hypotheses": "The extraction is applied to a series satisfying the normalized square equation. Its evenness follows from uniqueness and invariance under x mapped to -x.",
+      "nonvacuity": "Every coefficient is defined in the rational field and the nonzero factorial is invertible there, so the normalization is valid at all indices.",
+      "quantifiers": "The source expansion ranges over all n at least zero. The Lean coefficients are indexed by 2*n and 2*(n+p).",
+      "scope_and_credit": "David Callan’s FORMULA gives the even EGF and OEIS OFFSET starts the sequence at zero. The target directly uses that EGF.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization fixes the degree-zero coefficient at one and selects the branch of the formal square root.",
+      "clause": "source-existence",
+      "conclusion": "A unique normalized series makes the two conjuncts equivalent to the source assertion about the particular sequence defined by the EGF.",
+      "definitions": "The same normalized series predicate occurs in the existential conjunct and as the antecedent for the universal implication.",
+      "dependencies": "The existence and universal quantifiers are over Mathlib PowerSeries of the rationals. The target includes the source predicate directly.",
+      "hypotheses": "The periodicity conjunct applies when both source equations hold. The existential conjunct requires a witness of both equations.",
+      "nonvacuity": "An actual source series is required by the existential conjunct and is supplied mathematically by the rational coefficient recursion.",
+      "quantifiers": "The target asserts existence of a source series and separately quantifies periodicity over every series satisfying the source predicate.",
+      "scope_and_credit": "The statement about the sequence in NAME and FORMULA presupposes the normalized EGF. The frozen README explicitly records the resulting existence obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes k = 1 and excludes k = 0, in accord with the positive integer wording of COMMENTS.",
+      "clause": "positive-modulus",
+      "conclusion": "The onset and period are allowed to depend on the selected positive modulus, as the existential quantifiers occur inside its scope.",
+      "definitions": "The natural-number modulus is cast to the rationals in the coefficient equality. Nat.totient is Euler’s totient of that same k.",
+      "dependencies": "The relevant Mathlib number theory operation is Nat.totient. Natural positivity matches Bala’s use of positive integers.",
+      "hypotheses": "Positivity is the only restriction on the modulus. Prime and composite moduli are both covered.",
+      "nonvacuity": "The permitted modulus set contains 1 and 4, so the universal condition imposes obligations at concrete moduli.",
+      "quantifiers": "For every natural k, the implication under 0 < k quantifies over exactly the positive integers in Bala’s statement.",
+      "scope_and_credit": "Bala’s third COMMENTS entry addresses every positive integer modulus. The EXAMPLE value 55 is one separately described modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N can be zero, the tail includes n = N, and 1 is an admissible candidate period for every positive modulus.",
+      "clause": "eventual-totient-period",
+      "conclusion": "The target states eventual periodicity with an admissible shift. It leaves the least onset and least positive period unrestricted.",
+      "definitions": "An eventual period is a positive shift valid at every index on a tail. Divisibility of Nat.totient k is in the direction p dividing the totient.",
+      "dependencies": "Natural-number order and divisibility express the inclusive tail and the divisor bound directly alongside Mathlib Nat.totient.",
+      "hypotheses": "The period must be positive and must divide the totient. The congruence obligation applies to all n at or above the chosen N.",
+      "nonvacuity": "Every natural onset has a tail containing its initial index N, so the universal tail requirement always has an instance.",
+      "quantifiers": "After choosing the source series and k, one chooses N and p before quantifying over every natural n with N ≤ n.",
+      "scope_and_credit": "The eventual-period and divisor conditions come from Bala’s conjecture. The target leaves the onset and shift existential for the full modulus range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero difference permits z = 0, and the integer domain of z also permits negative differences.",
+      "clause": "integer-congruence",
+      "conclusion": "The equation expresses exactly divisibility of a(n+p) minus a(n) by k for the integer-valued sequence.",
+      "definitions": "The difference uses the factorial-scaled coefficient at n+p minus the corresponding coefficient at n. The right side is the product of k and an integer.",
+      "dependencies": "Mathlib supplies coefficient extraction, rational casts and factorial. The pinned upstream source_intA records integrality of the normalized coefficients.",
+      "hypotheses": "The integer multiple is required at each n satisfying N ≤ n and for the positive modulus already quantified outside that tail condition.",
+      "nonvacuity": "The witness ranges over integers even though the equality is in the rationals, so a genuine divisibility constraint is imposed.",
+      "quantifiers": "The integer witness z is chosen after n, allowing the multiple of k to depend on each index on the tail.",
+      "scope_and_credit": "The modular reduction is Bala’s condition and the factorial normalization is Callan’s EGF. The fixed upstream result later refutes this condition with the stated period bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d4ff394a940edd3818124994e8e67705aa0fca030d225fb24598ba20e0d6fd0",
+  "repository": "lean4human/L4H-20261210-095748-2E50-BalaA126156TotientPeriod",
+  "reviewer_operation": "site-review-6vsskwHuvFwsGLiGforf5_fJvdu0xQwqJvZIubAKuBc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the normalized source series, the factorial-weighted even coefficients from the OEIS formula, existence and universal application to the source series, the range of positive moduli, the existential onset and totient-dividing period, and the congruence at every tail index. OEIS OFFSET fixes indexing from zero. The displayed modulus-55 observation has its own coordinates and is outside this universal COMMENTS conjecture.",
+  "source_digest": "f360adcb15b7d8c8a5a13112095b6ce2c827b12f38fdf5612473bf5bc08f7149",
+  "target_id": "proposition"
+}
